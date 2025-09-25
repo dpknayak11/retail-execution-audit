@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens as CSS vars */
+:root {
+  --color-primary: #0B63FF;
+  --color-accent: #0BB07B;
+  --color-danger: #FF4D4F;
+  --color-bg: #F6F8FB;
+  --color-surface: #FFFFFF;
+  --color-muted: #6B7280;
+  --color-heading: #0F172A;
+  --color-border: #E6E9EE;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+.dark {
+  --color-primary: #ff5722;
+  --color-bg: #18181b;
+}
+body {
+  background: var(--color-bg);
+}
+
+/* Optional: small helper so Ant Design components don't clash with Tailwind resets */
+html, body, #root {
+  height: 100%;
+}
+
+/* AntD overrides */
+.ant-card {
+  border-radius: 1rem !important;
+}
+.ant-btn-primary {
+  border-radius: 0.5rem !important;
+  background: var(--color-primary) !important;
+}
+.ant-btn-danger {
+  background: var(--color-danger) !important;
+}
+.ant-table {
+  border-radius: 1rem !important;
+}
+
+/* Typography helpers */
+.h1 { @apply text-3xl font-bold; color: var(--color-heading); margin-bottom: 1rem; }
+.h2 { @apply text-xl font-semibold; color: var(--color-heading); margin-bottom: 0.5rem; }
+.muted { color: var(--color-muted); }
+
+/* Layout helpers */
+.container { max-width: 1100px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
+.card-section { background: var(--color-surface); border-radius: 0.75rem; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 6px 18px rgba(15,23,42,0.06); border: 1px solid var(--color-border); }
+
+/* small utility for page padding */
+.page { padding-top: 1.25rem; padding-bottom: 1.25rem; }
